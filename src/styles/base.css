@@ -1,0 +1,143 @@
+/* ==========================================================================
+   base.css – fonts, design tokens (variables), reset and basic text styles
+   ========================================================================== */
+
+/* Atkinson Hyperlegible was designed by the Braille Institute so that similar
+   letters (I, l, 1 / O, 0) are easy to tell apart. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+100-130, U+132-151, U+154-2C5, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/atkinson-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+  unicode-range: U+0-2F, U+3A-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+/* Atkinson draws the zero with a slash, which makes a clock ("10:00") look
+   unfamiliar. Only the digits 0-9 come from Public Sans, with a plain zero. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../assets/fonts/public-sans-digits.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+30-39;
+}
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Colours */
+  --mulberry: #6a2c4f;        /* main colour: actions and identity */
+  --mulberry-dark: #4e1d39;
+  --mulberry-soft: #f3e6ed;
+  --marigold: #f4b740;        /* always means "now" */
+  --marigold-soft: #fff1cf;
+  --leaf: #2c6a4b;            /* always means "done" */
+  --leaf-soft: #e0efe6;
+  --alert: #a3301d;           /* missed, errors, deleting */
+  --alert-soft: #fbe6e1;
+  --ink: #2a1f2b;
+  --ink-soft: #62546a;
+  --line: #d8d0dc;
+  --field-line: #857690;
+  --mist: #f4f2f6;
+  --white: #ffffff;
+
+  /* Colours of the sky panel */
+  --sky-morning: #ffe2a3;
+  --sky-afternoon: #c5e1f2;
+  --sky-evening: #f3bda0;
+  --sky-night: #2b2447;
+
+  /* Spacing: multiples of 4 pixels */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Text sizes */
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-medium: 1.25rem;
+  --text-large: 1.5rem;
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+
+  /* Shape: small parts have small corners, large areas large ones */
+  --radius-small: 0.5rem;
+  --radius-medium: 0.875rem;
+  --radius-large: 1.75rem;
+  --shadow-dialog: 0 1.5rem 4rem rgb(42 31 43 / 0.28);
+
+  --ease: 160ms ease-out;
+}
+
+/* The person can choose larger text. All sizes use rem, so everything grows. */
+html[data-mode="person"][data-text-size="large"] { font-size: 118.75%; }
+html[data-mode="person"][data-text-size="largest"] { font-size: 137.5%; }
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, ol, dl, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+/* Classes such as .button set "display". The hidden attribute must always win. */
+[hidden] { display: none !important; }
+
+/* ---------- Page and text ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible Next", "Segoe UI", Verdana, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--text-title); letter-spacing: -0.015em; }
+h2 { font-size: var(--text-large); letter-spacing: -0.01em; }
+h3 { font-size: 1.125rem; }
+a { color: var(--mulberry); text-underline-offset: 0.18em; }
+a:hover { color: var(--mulberry-dark); }
+hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: var(--space-5) 0; }
+.muted { color: var(--ink-soft); }
+
+/* ---------- Keyboard focus ---------- */
+:focus-visible { outline: 3px solid var(--mulberry); outline-offset: 3px; }
+/* Headings and <main> only receive focus from JavaScript, for screen readers. */
+main:focus-visible, h1:focus-visible { outline: none; }
+
+.skip-link {
+  position: absolute;
+  z-index: 20;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--white);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

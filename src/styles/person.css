@@ -1,0 +1,242 @@
+/* ==========================================================================
+   person.css – welcome screen and the My Day screens.
+   Large text, large touch areas, one thing at a time.
+   ========================================================================== */
+
+/* ---------- Header and page width ---------- */
+.person-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+}
+.person-header-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.person-view { max-width: 64rem; margin: 0 auto; padding: 0 var(--space-4) var(--space-7); font-size: var(--text-medium); }
+.person-view > h1 { margin: var(--space-4) 0 var(--space-2); font-size: clamp(2rem, 1.5rem + 2.5vw, 2.75rem); }
+.person-lead { margin-bottom: var(--space-5); color: var(--ink-soft); }
+.button.button-back { min-height: 3.5rem; margin-top: var(--space-2); border-color: var(--mulberry); background: var(--white); font-size: var(--text-medium); }
+.button-back:hover { background: var(--mulberry-soft); }
+
+/* ---------- Sky panel: its colour follows the time of day ---------- */
+.sky { background: var(--sky-afternoon); color: var(--ink); }
+.sky[data-phase="morning"] { background: linear-gradient(var(--sky-morning), #ffeecb); }
+.sky[data-phase="afternoon"] { background: linear-gradient(var(--sky-afternoon), #e2f0f8); }
+.sky[data-phase="evening"] { background: linear-gradient(#e9b2b8, var(--sky-evening)); }
+.sky[data-phase="night"] { background: linear-gradient(#1f1a36, var(--sky-night) 60%, #43386a); color: var(--white); }
+
+.home-sky {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-large);
+}
+.sky-greeting { font-size: var(--text-medium); }
+.sky-day { font-size: clamp(2.75rem, 1.8rem + 5vw, 4.75rem); font-weight: 750; line-height: 1; letter-spacing: -0.035em; }
+.sky-date { margin-top: var(--space-2); font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); }
+.sky-time { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem); font-weight: 650; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.sky-weather { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.sky-place { display: flex; gap: var(--space-2); }
+
+/* The day as an arc from 6:00 to 22:00. JavaScript sets left and top in %. */
+.arc { position: relative; height: 6rem; margin: var(--space-5) var(--space-5) 3.75rem; }
+.arc-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.arc-line path { fill: none; stroke: currentcolor; stroke-width: 3; stroke-dasharray: 1 9; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.65; }
+.arc-mark, .arc-sun { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; }
+.arc-mark { width: 1.1rem; height: 1.1rem; border: 3px solid var(--mulberry); background: var(--white); }
+.arc-mark.is-done { border-color: var(--leaf); background: var(--leaf); }
+.arc-sun {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--marigold);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.5rem rgb(244 183 64 / 0.35);
+}
+.arc-labels { position: absolute; inset: calc(100% + 2.25rem) -1.25rem auto; display: flex; justify-content: space-between; font-size: min(var(--text-body), 4.6vw); }
+[data-phase="night"] .arc-mark { border-color: var(--marigold); }
+
+/* ---------- Message from the family ---------- */
+.home-message { display: flex; align-items: flex-start; gap: var(--space-3); padding: var(--space-5) var(--space-3) 0; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem); }
+.home-message .icon { margin-top: 0.1em; fill: var(--mulberry); color: var(--mulberry); }
+
+/* ---------- Lists for the day and the medicine ---------- */
+.now-next { margin: var(--space-5) 0; }
+.day-list { display: grid; gap: var(--space-3); }
+.day-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--white);
+}
+.day-icon { display: grid; place-items: center; align-self: start; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-medium); background: var(--mulberry-soft); color: var(--mulberry); }
+.day-icon .icon { width: 2rem; height: 2rem; }
+.day-item h2 { font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); }
+.day-time { color: var(--ink-soft); font-weight: 650; }
+.day-action { grid-column: 1 / -1; }
+.day-action:empty { display: none; }
+.day-action .button { width: 100%; min-height: 3.75rem; font-size: var(--text-medium); }
+.day-action .button-quiet { min-height: 3rem; font-size: var(--text-body); }
+/* "Undo" is rarely needed, so it stands beside the text and stays small. */
+.day-item[data-status="done"] { grid-template-columns: auto minmax(0, 1fr) auto; }
+.day-item[data-status="done"] .day-action { grid-column: auto; }
+
+.day-item[data-status="now"], .day-item[data-status="due"] { border: 3px solid var(--marigold); background: var(--marigold-soft); }
+.day-item[data-status="now"] .day-time, .day-item[data-status="due"] .day-time { color: var(--ink); }
+.day-item[data-status="now"] .day-icon, .day-item[data-status="due"] .day-icon { background: var(--marigold); color: var(--ink); }
+.day-item[data-status="done"], .day-item[data-status="taken"] { background: transparent; }
+.day-item[data-status="done"] .day-icon, .day-item[data-status="taken"] .day-icon { background: var(--leaf); color: var(--white); }
+.day-item[data-status="done"] .day-time, .day-item[data-status="taken"] .day-time { color: var(--leaf); }
+.day-item[data-status="missed"] { border-color: var(--alert); }
+.day-item[data-status="missed"] .day-icon { background: var(--alert-soft); color: var(--alert); }
+.day-item[data-status="missed"] .day-time { color: var(--alert); }
+
+.day-item summary { width: fit-content; padding: var(--space-3) 0; color: var(--mulberry); font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.day-item details:not([open]) { margin-bottom: calc(-1 * var(--space-2)); }
+.day-item details ol { display: grid; gap: var(--space-2); padding-left: 1.75rem; list-style: decimal; }
+.day-item details li::marker { font-weight: 700; }
+
+/* ---------- Large links on the home screen ---------- */
+.tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: var(--space-3); }
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+  min-height: 8rem;
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--mulberry);
+  color: var(--white);
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: background-color var(--ease);
+}
+.tile:hover { background: var(--mulberry-dark); color: var(--white); }
+.tile .icon { width: 2.25rem; height: 2.25rem; color: var(--marigold); }
+
+.button-help, .button-emergency { width: 100%; min-height: 4.5rem; margin-top: var(--space-3); font-size: var(--text-large); }
+.button-help { border: 3px solid var(--mulberry); background: var(--white); }
+.button-help:hover { background: var(--mulberry-soft); }
+.button-emergency { margin-top: var(--space-5); background: var(--alert); color: var(--white); }
+.button-emergency:hover { background: #7f2314; }
+.home-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); }
+
+/* ---------- People, places and phone contacts ---------- */
+.choice-row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-5); }
+.choice {
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid var(--mulberry);
+  border-radius: var(--radius-medium);
+  background: var(--white);
+  color: var(--mulberry);
+  font-weight: 650;
+  transition: background-color var(--ease);
+}
+.choice:hover { background: var(--mulberry-soft); }
+.choice[aria-pressed="true"] { background: var(--mulberry); color: var(--white); }
+
+.photo-grid, .call-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); gap: var(--space-4); }
+.photo-card {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-medium);
+  background: var(--white);
+  text-align: left;
+  overflow: hidden;
+  transition: border-color var(--ease);
+}
+.photo-card:hover { border-color: var(--mulberry); }
+.photo-card img { width: 100%; aspect-ratio: 1; margin-bottom: var(--space-3); object-fit: cover; }
+.photo-card strong, .photo-card span { padding: 0 var(--space-4); }
+.photo-card strong { font-size: var(--text-large); line-height: 1.2; }
+
+/* ---------- Dialogs for the person: larger text ---------- */
+.dialog-person { font-size: var(--text-medium); }
+.dialog-person h2 { font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.25rem); }
+#reminder-dialog, #call-dialog { text-align: center; }
+.reminder-icon { display: inline-grid; place-items: center; width: 6rem; height: 6rem; margin-bottom: var(--space-4); border-radius: 50%; background: var(--marigold); }
+.reminder-icon .icon { width: 3rem; height: 3rem; }
+#reminder-text { margin-bottom: var(--space-5); }
+.call-photo { width: 9rem; height: 9rem; margin: 0 auto var(--space-4); border-radius: 50%; object-fit: cover; }
+.call-number { margin-bottom: var(--space-5); font-size: var(--text-large); }
+.dialog-memory { width: min(56rem, calc(100vw - 2rem)); padding: 0; }
+.memory-photo { width: 100%; max-height: 50dvh; object-fit: cover; }
+.memory-body { display: grid; align-content: center; gap: var(--space-3); padding: var(--space-5); }
+.memory-body h2 { margin: 0; }
+.memory-body p:empty { display: none; }
+.memory-relationship { font-weight: 650; color: var(--mulberry); }
+.memory-body .button-row { margin-top: var(--space-3); }
+
+/* ---------- Ask a question ---------- */
+.chat { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+.chat-line { max-width: 34rem; padding: var(--space-4); border-radius: var(--radius-medium); }
+.chat-line .button-row { margin-top: var(--space-3); }
+.chat-app { border: 1px solid var(--line); background: var(--white); }
+.chat-person { justify-self: end; background: var(--mulberry); color: var(--white); }
+.ask-form { display: flex; align-items: flex-start; gap: var(--space-3); }
+.ask-form .field { flex: 1; min-width: 0; }
+.ask-form .field label { white-space: nowrap; }
+.ask-form .field input { min-height: 3.5rem; }
+/* Level with the text field, below its label. */
+.ask-form .button { min-height: 3.5rem; margin-top: calc(1.5em + var(--space-1)); }
+
+/* ---------- My information ---------- */
+.plain-text { display: grid; gap: var(--space-3); max-width: 40rem; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); max-width: 40rem; margin-top: var(--space-5); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-medium); background: var(--white); cursor: pointer; }
+.switch { appearance: none; position: relative; flex: none; width: 4rem; height: 2.25rem; margin: 0; border-radius: 2rem; background: var(--field-line); cursor: pointer; transition: background-color var(--ease); }
+.switch::before { content: ""; position: absolute; top: 0.25rem; left: 0.25rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--white); transition: transform var(--ease); }
+.switch:checked { background: var(--leaf); }
+.switch:checked::before { transform: translateX(1.75rem); }
+
+/* ---------- Welcome screen ---------- */
+.welcome-sky { display: grid; gap: var(--space-5); align-content: center; min-height: 78vh; padding: var(--space-6) max(var(--space-5), calc((100vw - 68rem) / 2 + var(--space-5))) var(--space-7); }
+.arc.welcome-arc { width: calc(100% - 2 * var(--space-5)); height: clamp(5rem, 14vw, 11rem); margin: var(--space-6) var(--space-5) var(--space-5); }
+.welcome-title { max-width: 12ch; font-size: clamp(2.75rem, 1.5rem + 6.5vw, 6.5rem); font-weight: 750; line-height: 0.98; letter-spacing: -0.04em; }
+.welcome-lead { max-width: 36rem; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); }
+.setup-form { max-width: 48rem; margin: var(--space-6) auto 0; }
+.setup-form > .muted { margin: var(--space-2) 0 var(--space-5); }
+.welcome-notes { display: grid; gap: var(--space-5); max-width: 68rem; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+.welcome-notes h2 { margin-bottom: var(--space-2); font-size: var(--text-medium); }
+
+/* ---------- Tablet and larger ---------- */
+@media (min-width: 45rem) {
+  .home-sky { grid-template-columns: 1fr auto; padding: var(--space-6); }
+  .sky-clock { text-align: right; }
+  .sky-weather { justify-content: flex-end; }
+  .arc, .sky-place { grid-column: 1 / -1; }
+  .arc { height: 7rem; }
+  .day-item { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--space-4) var(--space-5); }
+  .day-action { grid-column: auto; }
+  .day-action .button { width: auto; }
+  .photo-grid, .call-list { grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
+  .dialog-memory[open] { display: grid; grid-template-columns: 1fr 1fr; }
+  .memory-photo { height: 100%; max-height: none; min-height: 26rem; }
+  .memory-body { padding: var(--space-6); }
+  .welcome-notes { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+}
+
+/* ---------- Phones: fewer words in the header, small buttons beside the text ---------- */
+@media (max-width: 34rem) {
+  /* An odd last tile uses the whole row, so no hole is left. */
+  .tile-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tile-grid li:last-child:nth-child(odd) .tile { min-height: 6rem; }
+  .person-header .brand span, .wide-only { display: none; }
+  .person-header .button { padding-inline: 0.6rem; }
+}

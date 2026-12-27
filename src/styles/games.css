@@ -1,0 +1,100 @@
+/* ==========================================================================
+   games.css – the memory games. Colours, spacing and buttons come from
+   base.css, components.css and person.css.
+   ========================================================================== */
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.object { display: block; width: 100%; height: 100%; }
+
+/* ---------- Overview ---------- */
+.game-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.game-card { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--radius-medium); background: var(--white); overflow: hidden; }
+.game-art { display: flex; align-items: center; justify-content: center; gap: var(--space-3); height: 11rem; padding: var(--space-4); }
+.game-art-matching { background: var(--sky-morning); }
+.game-art-picture { background: var(--sky-afternoon); }
+.game-art-faces { background: var(--mulberry-soft); }
+.game-art-differences { background: var(--leaf-soft); }
+.game-card-text { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-2); padding: var(--space-5); }
+.game-card-text .button { justify-self: start; min-width: 9rem; margin-top: var(--space-3); }
+
+.art-card { display: grid; place-items: center; width: 5rem; height: 6.5rem; padding: var(--space-2); border-radius: var(--radius-medium); background: var(--white); }
+.art-card:first-child { transform: rotate(-5deg); }
+.art-card:last-child { transform: rotate(5deg); }
+.art-card-back { background: var(--mulberry); color: var(--marigold); }
+.art-card-back .icon { width: 2.5rem; height: 2.5rem; }
+.art-face { width: 5.5rem; height: 5.5rem; border: 4px solid var(--white); border-radius: 50%; object-fit: cover; }
+.art-face + .art-face { margin-left: -1.75rem; }
+.art-face-empty { display: grid; place-items: center; background: var(--mulberry); color: var(--white); }
+.game-art .shelf { width: 100%; max-width: 17rem; }
+.game-art-differences .shelf { grid-template-columns: 1fr 1fr; max-width: 9rem; }
+
+.game-progress { margin: var(--space-5) 0; }
+.game-progress ul { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.game-progress li { display: grid; padding-left: var(--space-4); border-left: 4px solid var(--leaf); }
+
+/* ---------- Parts of every game ---------- */
+.game-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-3) calc(-1 * var(--space-3)); }
+.game-feedback { display: flex; align-items: center; min-height: 4.5rem; margin-bottom: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-medium); background: var(--marigold-soft); font-weight: 650; }
+.game-step { margin-bottom: var(--space-3); font-size: clamp(1.5rem, 1.3rem + 1vw, 2rem); }
+.game-step:focus-visible { outline: none; }
+.game-done { padding: var(--space-5); border-radius: var(--radius-large); background: var(--leaf-soft); }
+.game-done p { margin-bottom: var(--space-4); }
+.game-next { margin-top: var(--space-5); }
+.level-picker { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+.level-picker h2 { font-size: var(--text-medium); }
+.level-picker .choice-row { margin: var(--space-3) 0 0; }
+.found-mark { position: absolute; top: 4%; right: 4%; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--leaf); color: var(--white); }
+.found-mark .icon { width: 1.15rem; height: 1.15rem; stroke-width: 3; }
+
+/* ---------- Memory matching ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); max-width: 34rem; margin-bottom: var(--space-5); }
+.card-grid[data-count="16"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.flip-card { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-medium); background: none; perspective: 40rem; }
+.flip-card-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 420ms ease; }
+.is-up .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-back, .flip-card-front { position: absolute; inset: 0; display: grid; place-items: center; border: 3px solid var(--mulberry); border-radius: var(--radius-medium); backface-visibility: hidden; }
+.flip-card-back { background: var(--mulberry); color: var(--marigold); }
+.flip-card-back .icon { width: 38%; height: 38%; }
+.flip-card:hover .flip-card-back { background: var(--mulberry-dark); }
+.flip-card-front { padding: 12%; background: var(--white); transform: rotateY(180deg); }
+.is-found .flip-card-front { border-color: var(--leaf); background: var(--leaf-soft); }
+.flip-card.is-marked { box-shadow: 0 0 0 6px var(--marigold), 0 0 0 8px var(--ink); }
+
+/* ---------- Shelf: used in two games ---------- */
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 6px solid #8a5a3c; border-radius: var(--radius-small); background: #fdf6ea; }
+.shelf-place { aspect-ratio: 1; padding: 6% 6% 0; border-bottom: 8px solid #8a5a3c; }
+.picture-frame { max-width: 40rem; margin-bottom: var(--space-5); }
+
+/* ---------- Remember the picture ---------- */
+.object-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); gap: var(--space-3); margin-bottom: var(--space-5); }
+.object-choice { position: relative; display: grid; justify-items: center; gap: var(--space-2); width: 100%; height: 100%; padding: var(--space-3); border: 3px solid var(--mulberry); border-radius: var(--radius-medium); background: var(--white); color: var(--ink); font-weight: 650; transition: background-color var(--ease); }
+.object-choice .object { width: 5.5rem; height: 5.5rem; }
+.object-choice:hover { background: var(--mulberry-soft); }
+.object-choice.is-right { border-color: var(--leaf); background: var(--leaf-soft); }
+.object-choice.is-aside { border: 3px dashed var(--field-line); background: transparent; }
+.object-choice.is-aside .object { opacity: 0.4; }
+
+/* ---------- Familiar faces ---------- */
+.face-question { display: grid; gap: var(--space-5); }
+.face-photo { width: 100%; max-width: 22rem; aspect-ratio: 1; border-radius: var(--radius-large); object-fit: cover; }
+.face-hint { margin-bottom: var(--space-2); font-size: var(--text-large); }
+.face-names { display: grid; gap: var(--space-3); margin: var(--space-4) 0 var(--space-5); }
+.button.face-name.is-right { border-color: var(--leaf); background: var(--leaf-soft); color: #1d5036; }
+.button.face-name.is-aside { border-color: var(--field-line); border-style: dashed; background: transparent; color: var(--ink-soft); font-weight: 400; }
+
+/* ---------- Find the difference: always side by side ---------- */
+.difference-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 52rem; margin-bottom: var(--space-5); }
+.difference-pair .shelf { border-width: 1px; }
+.difference-pair .shelf-place { aspect-ratio: auto; padding: 0; border-bottom-width: 5px; }
+.difference-place { display: block; width: 100%; aspect-ratio: 1; padding: 6%; border: 0; border-radius: var(--radius-small); background: none; }
+.difference-place:hover { background: rgb(106 44 79 / 0.1); }
+.difference-place.is-found { background: var(--leaf-soft); box-shadow: inset 0 0 0 4px var(--leaf); }
+.difference-place.is-marked { background: var(--marigold-soft); box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 6px var(--marigold); }
+
+@media (min-width: 45rem) {
+  .game-grid { grid-template-columns: 1fr 1fr; }
+  .card-grid[data-count="12"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .face-question { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); }
+  .difference-pair { gap: var(--space-5); }
+  .difference-pair .shelf { border-width: 6px; }
+}
