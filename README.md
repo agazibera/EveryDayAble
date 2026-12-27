@@ -53,7 +53,7 @@ src/
   styles/       CSS with variables
 public/         icon and sample pictures
 tests/          logic tests and browser tests
-docs/           PLAN, STUDY-GUIDE (explanations and 20 questions), QA-REPORT
+docs/           PLAN, QA-REPORT
 ```
 
 ## Limits
